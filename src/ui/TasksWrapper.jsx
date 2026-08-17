@@ -1,16 +1,21 @@
 import React, { useState, useEffect, useRef } from "react";
 import TaskItem from "./TaskItem";
-import {  collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import TaskDrawer from "./TaskDrawer";
+import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
 import { db } from "../firebase";
 import { useParams } from "react-router";
 
-const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask }) => {
+const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask }) => {
   const wrapper = useRef(null);
   const { id } = useParams();
+  const [selectedTaskForDrawer, setSelectedTaskForDrawer] = useState(null);
+  const [isTaskDrawerOpen, setIsTaskDrawerOpen] = useState(false);
 
   useEffect(() => {
     const el = wrapper.current;
-    el.scrollTo(0, el.scrollHeight);
+    if (el) {
+      el.scrollTo(0, el.scrollHeight);
+    }
   }, [tasks]);
 
   useEffect(() => {
@@ -35,25 +40,43 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask }) => {
     };
   }, [user, id]);
 
+  const handleTaskLongPress = (task) => {
+    setSelectedTaskForDrawer(task);
+    setIsTaskDrawerOpen(true);
+  };
+
   return (
-    <div
-      ref={wrapper}
-      className="flex flex-col items-end px-4 py-6 h-[calc(100dvh-130px)] overflow-y-auto"
-    >
-      <div className="flex flex-col items-end max-w-70 gap-3 mt-auto">
-        {tasks &&
-          tasks.map((task) => (
-            <TaskItem
-              key={task.id}
-              id={task.id}
-              value={task.value}
-              timestamp={task.sendDate}
-              onDeleteTask={onDeleteTask}
-            />
-          ))}
+    <>
+      <div
+        ref={wrapper}
+        className="flex flex-col items-end px-4 py-6 h-[calc(100dvh-130px)] overflow-y-auto"
+      >
+        <div className="flex flex-col items-end max-w-70 gap-3 mt-auto">
+          {tasks &&
+            tasks.map((task) => (
+              <TaskItem
+                key={task.id}
+                task={task}
+                id={task.id}
+                value={task.value}
+                timestamp={task.sendDate}
+                onDeleteTask={onDeleteTask}
+                onLongPress={handleTaskLongPress}
+              />
+            ))}
+        </div>
       </div>
-    </div>
+
+      <TaskDrawer
+        isOpen={isTaskDrawerOpen}
+        onOpenChange={setIsTaskDrawerOpen}
+        task={selectedTaskForDrawer}
+        onUpdateTask={onUpdateTask}
+        onDeleteTask={onDeleteTask}
+      />
+    </>
   );
 };
 
 export default TasksWrapper;
+

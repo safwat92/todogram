@@ -4,7 +4,7 @@ import TaskInput from "./ui/TaskInput";
 import TasksWrapper from "./ui/TasksWrapper";
 import AsideMenu from "./ui/AsideMenu";
 import { getAuth, signOut, onAuthStateChanged } from "firebase/auth";
-import { doc, deleteDoc } from "firebase/firestore";
+import { doc, deleteDoc, updateDoc } from "firebase/firestore";
 import { db } from "./firebase";
 import { useNavigate, useParams } from "react-router";
 
@@ -13,7 +13,7 @@ const auth = getAuth();
 const Task = () => {
   const [tasks, setTasks] = useState([]);
   const [user, setUser] = useState();
-  const [menuHidden, setMenuHidden] = useState(true);
+  const [menuHidden, setMenuHidden] = useState(false);
   const navigate = useNavigate();
   const auth = getAuth();
   const { id } = useParams();
@@ -32,6 +32,14 @@ const Task = () => {
       `users/${user.uid}/categories/${id}/tasks/${taskId}`,
     );
     await deleteDoc(taskDoc);
+  };
+
+  const onUpdateTask = async (taskId, updatedValue) => {
+    const taskDoc = doc(
+      db,
+      `users/${user.uid}/categories/${id}/tasks/${taskId}`,
+    );
+    await updateDoc(taskDoc, { value: updatedValue });
   };
 
   const toggleMenu = () => {
@@ -66,12 +74,13 @@ const Task = () => {
         setIsMenuHidden={toggleMenu}
         user={user}
       />
-         {/*<button onClick={logout} className="p-2 bg-slate-900 cursor-pointer">logout test</button>}*/}
+      {/*<button onClick={logout} className="p-2 bg-slate-900 cursor-pointer">logout test</button>}*/}
       <TasksWrapper
         user={user}
         tasks={tasks}
         onFetchTasks={(value) => onFetchTasks(value)}
         onDeleteTask={onDeleteTask}
+        onUpdateTask={onUpdateTask}
       />
       <TaskInput
         user={user}
@@ -81,3 +90,4 @@ const Task = () => {
 };
 
 export default Task;
+

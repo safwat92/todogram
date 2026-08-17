@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import AsideMenuItem from "./AsideMenuItem";
+import CategoryDrawer from "./CategoryDrawer";
 import { FaPlus } from "react-icons/fa";
 import { db } from "../firebase";
 import {
@@ -8,10 +9,15 @@ import {
   getDocs,
   doc,
   setDoc,
+  updateDoc,
+  deleteDoc,
   onSnapshot,
 } from "firebase/firestore";
 import { FaCheck } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
+import { DrawerSwipeHandle } from "./Drawer.jsx";
+import { useNavigate, useParams } from "react-router";
+import { useCurrentTask } from "../context.jsx";
 
 const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
   const [categories, setCategories] = useState([]);
@@ -19,6 +25,12 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
   const [showCreateCategoryInput, setShowCreateCategoryInput] = useState(false);
   const [selectedEmojie, setSelectedEmojie] = useState(null);
   const [categoryInput, setCategoryInput] = useState("");
+  const [selectedCategoryForDrawer, setSelectedCategoryForDrawer] = useState(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const { updateCurrentTask } = useCurrentTask();
 
   useEffect(() => {
     if (!user) return;
@@ -32,11 +44,10 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
         });
       });
       setCategories(categoriesArr);
-
     });
-     return () => {
-       unsub();
-     };
+    return () => {
+      unsub();
+    };
   }, [user]);
 
   const emojies = ["🛒", "🔒", "📚", "💻", "💭", "🛜", "🔗", "🤲"];
@@ -63,6 +74,32 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
     setSelectedEmojie(null);
   };
 
+  const handleCategoryLongPress = (category) => {
+    setSelectedCategoryForDrawer(category);
+    setIsDrawerOpen(true);
+  };
+
+  const handleUpdateCategory = async (categoryId, updatedData) => {
+    if (!user) return;
+    const categoryRef = doc(db, "users", user.uid, "categories", categoryId);
+    await updateDoc(categoryRef, updatedData);
+
+    if (id === categoryId && updatedData.categoryName) {
+      updateCurrentTask(updatedData.categoryName);
+    }
+  };
+
+  const handleDeleteCategory = async (categoryId) => {
+    if (!user) return;
+    const categoryRef = doc(db, "users", user.uid, "categories", categoryId);
+    await deleteDoc(categoryRef);
+
+    if (id === categoryId) {
+      navigate("/");
+      updateCurrentTask("Inbox");
+    }
+  };
+
   return (
     <>
       {/* Overlay */}
@@ -87,6 +124,8 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
           (isMenuHidden ? "-translate-x-full" : "translate-x-0")
         }
       >
+        <DrawerSwipeHandle />
+
         <div className="h-full overflow-y-auto text-white relative">
           <h2 className="p-4 border-b border-slate-600">Your Categories!</h2>
           <div className="p-2">
@@ -95,9 +134,11 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
                 <AsideMenuItem
                   setMenu={(e) => setIsMenuHidden(e)}
                   key={category.id}
+                  category={category}
                   categ={category.categoryName}
                   icon={category.icon}
                   to={`/task/${category.id}`}
+                  onLongPress={handleCategoryLongPress}
                 />
               ))}
             {showCreateCategoryInput && (
@@ -153,8 +194,18 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
           </div>
         </div>
       </div>
+
+      {/* Category Management Drawer */}
+      <CategoryDrawer
+        isOpen={isDrawerOpen}
+        onOpenChange={setIsDrawerOpen}
+        category={selectedCategoryForDrawer}
+        onUpdateCategory={handleUpdateCategory}
+        onDeleteCategory={handleDeleteCategory}
+      />
     </>
   );
 };
 
 export default AsideMenu;
+
