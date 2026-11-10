@@ -14,8 +14,8 @@ import {useNavigate} from "react-router";
 export default function AuthPage() {
     const [credentials, setCredentials] = useState({
         username: "",
-        email: "",
-        password: "",
+        email: import.meta.env.DEV ? "test2@test.com" : "",
+        password: import.meta.env.DEV ? "123456" : "",
         validation_error: "",
     });
     const [isLogin, setIsLogin] = useState(true);

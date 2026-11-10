@@ -119,14 +119,14 @@ const AsideMenu = ({ isMenuHidden, setIsMenuHidden, user }) => {
       {/* Sidebar */}
       <div
         className={
-          "absolute left-0 top-0 h-dvh w-80 bg-slate-800 shadow-2xl z-50 " +
+          "absolute left-0 top-0 h-dvh w-80  shadow-2xl z-50 " +
           "transition-transform duration-300 ease-in-out  " +
           (isMenuHidden ? "-translate-x-full" : "translate-x-0")
         }
       >
         <DrawerSwipeHandle />
 
-        <div className="h-full overflow-y-auto text-white relative">
+        <div className="h-full overflow-y-auto text-white relative bg-[#0a0a0a]">
           <h2 className="p-4 border-b border-slate-600">Your Categories!</h2>
           <div className="p-2">
             {categories &&

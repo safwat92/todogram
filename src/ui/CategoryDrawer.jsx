@@ -66,7 +66,7 @@ export default function CategoryDrawer({
 
   return (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent className="bg-slate-800 border-slate-700 text-white max-w-sm mx-auto p-4 rounded-t-2xl">
+      <DrawerContent className=" border-slate-700 text-white max-w-sm mx-auto p-4 rounded-t-2xl">
         <DrawerHeader className="p-0 mb-4">
           <DrawerTitle className="text-base font-bold flex items-center justify-between text-white">
             <span className="flex items-center gap-2">
@@ -85,7 +85,7 @@ export default function CategoryDrawer({
                 type="button"
                 onClick={() => setIcon(emojiOption)}
                 className={`text-xl p-1.5 rounded-lg shrink-0 transition-all ${
-                  icon === emojiOption ? "bg-amber-500/20 border border-amber-400 scale-105" : "hover:bg-slate-800"
+                  icon === emojiOption ? "bg-amber-500/20 border border-amber-400 scale-105" : "hover:"
                 }`}
               >
                 {emojiOption}
@@ -99,7 +99,7 @@ export default function CategoryDrawer({
             value={categoryName}
             onChange={(e) => setCategoryName(e.target.value)}
             placeholder="اسم القسم"
-            className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            className="w-full  border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
           />
 
           {/* Action buttons */}

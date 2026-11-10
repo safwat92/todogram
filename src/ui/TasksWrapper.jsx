@@ -45,6 +45,13 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask })
     setIsTaskDrawerOpen(true);
   };
 
+  if (tasks.length == 0) {
+    return (<div className="flex flex-col justify-center items-center px-4 py-6 h-[calc(100dvh-130px)] overflow-y-auto">
+    <img src="/not-found.png" alt="not found" />
+    <div className="text-lg mt-[-45px]">Start by adding your first Todo here!</div>
+  </div>)
+  }
+
   return (
     <>
       <div
@@ -65,6 +72,7 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask })
               />
             ))}
         </div>
+        
       </div>
 
       <TaskDrawer

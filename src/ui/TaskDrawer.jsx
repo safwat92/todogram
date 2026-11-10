@@ -59,7 +59,7 @@ export default function TaskDrawer({
 
   return (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent className="bg-slate-800 border-slate-700 text-white max-w-sm mx-auto p-4 rounded-t-2xl">
+      <DrawerContent className=" border-slate-700 text-white max-w-sm mx-auto p-4 rounded-t-2xl">
         <DrawerHeader className="p-0 mb-3">
           <DrawerTitle className="text-base font-bold text-white text-right">
             تعديل المهمة
@@ -72,7 +72,7 @@ export default function TaskDrawer({
             value={taskValue}
             onChange={(e) => setTaskValue(e.target.value)}
             placeholder="نص المهمة..."
-            className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400 resize-none"
+            className="w-full  border border-slate-700 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-400 resize-none"
           />
 
           <div className="flex gap-2">

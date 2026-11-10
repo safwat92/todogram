@@ -13,7 +13,7 @@ const auth = getAuth();
 const Task = () => {
   const [tasks, setTasks] = useState([]);
   const [user, setUser] = useState();
-  const [menuHidden, setMenuHidden] = useState(false);
+  const [menuHidden, setMenuHidden] = useState(true);
   const navigate = useNavigate();
   const auth = getAuth();
   const { id } = useParams();
@@ -61,13 +61,9 @@ const Task = () => {
     return () => unsubscribe();
   }, []);
 
-  const logout = async () => {
-    await signOut(auth);
-    navigate("/login");
-  };
 
   return (
-    <div className="bg-slate-800 text-white h-dvh">
+    <div className="text-white h-dvh">
       <Header toggleMenu={toggleMenu} user={user} id={id} />
       <AsideMenu
         isMenuHidden={menuHidden}

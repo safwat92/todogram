@@ -51,14 +51,14 @@ const TaskInput = ({ user }) => {
   };
 
   return (
-    <div className="fixed bottom-0 mb-4 w-full px-4 bg-slate-800 pt-1">
+    <div className="fixed bottom-0 mb-4 w-full px-4 pt-1">
       <div className="flex items-end gap-3">
         {/* Textarea */}
         <textarea
           ref={taskInput}
           rows={1}
           placeholder="Type a message..."
-          className="flex-1 bg-gray-900 text-white placeholder-gray-400 resize-none outline-none max-h-40 rounded-lg py-3 px-5"
+          className="flex-1 bg-black/70 text-white placeholder-gray-400 resize-none outline-none max-h-40 rounded-lg py-3 px-5"
           value={task}
           onChange={(e) => handleTaskInput(e)}
           onKeyDown={(e) => handleKeyDown(e)}
