@@ -35,8 +35,11 @@ const MOBILE_DRAWER_SPRING = {
   mass: 0.9,
 };
 
+const SIDEBAR_SKELETON_WIDTHS = ["w-24", "w-32", "w-20", "w-28", "w-24"];
+
 const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
   const [categories, setCategories] = useState([]);
+  const [isLoadingCategories, setIsLoadingCategories] = useState(true);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [showCreateCategoryInput, setShowCreateCategoryInput] = useState(false);
   const [selectedEmojie, setSelectedEmojie] = useState(null);
@@ -51,7 +54,11 @@ const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
   const { updateCurrentTask } = useCurrentTask();
 
   useEffect(() => {
-    if (!user) return;
+    if (!user) {
+      setIsLoadingCategories(true);
+      return;
+    }
+    setIsLoadingCategories(true);
     const categroiesRef = collection(db, `users/${user.uid}/categories`);
     const unsub = onSnapshot(categroiesRef, (querySnapshot) => {
       let categoriesArr = [];
@@ -62,6 +69,7 @@ const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
         });
       });
       setCategories(categoriesArr);
+      setIsLoadingCategories(false);
     });
     return () => {
       unsub();
@@ -167,8 +175,14 @@ const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
               Categories
             </h2>
             <p className="text-[11px] text-[#7f91a4] leading-tight">
-              {categories.length}{" "}
-              {categories.length === 1 ? "chat" : "chats"}
+              {isLoadingCategories ? (
+                <span className="inline-block h-2.5 w-12 rounded bg-[#242f3d] animate-pulse align-middle" />
+              ) : (
+                <>
+                  {categories.length}{" "}
+                  {categories.length === 1 ? "chat" : "chats"}
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -190,7 +204,19 @@ const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
 
       {/* Categories List */}
       <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-2">
-        {categories.length === 0 ? (
+        {isLoadingCategories ? (
+          <div className="space-y-0.5">
+            {SIDEBAR_SKELETON_WIDTHS.map((widthClass, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl animate-pulse"
+              >
+                <div className="w-9 h-9 rounded-full bg-[#242f3d] shrink-0" />
+                <div className={`h-3.5 rounded-md bg-[#242f3d] ${widthClass}`} />
+              </div>
+            ))}
+          </div>
+        ) : categories.length === 0 ? (
           <p className="px-3 py-4 text-xs text-[#7f91a4] text-center">
             No categories yet. Create one below.
           </p>
@@ -360,7 +386,7 @@ const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
             <>
               <motion.div
                 key="mobile-backdrop"
-                className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+                className="fixed inset-0 z-40 bg-black/80"
                 onClick={onClose}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
