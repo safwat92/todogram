@@ -22,7 +22,7 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask })
   const { id } = useParams();
   const [selectedTaskForDrawer, setSelectedTaskForDrawer] = useState(null);
   const [isTaskDrawerOpen, setIsTaskDrawerOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const el = wrapper.current;
