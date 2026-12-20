@@ -380,32 +380,26 @@ const AsideMenu = ({ isMenuHidden, onClose, user, isDesktop }) => {
           </motion.div>
         </motion.aside>
       ) : (
-        /* Mobile slide-over drawer + backdrop */
-        <AnimatePresence>
-          {!isMenuHidden && (
-            <>
-              <motion.div
-                key="mobile-backdrop"
-                className="fixed inset-0 z-40 bg-black/80"
-                onClick={onClose}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-              />
-              <motion.aside
-                key="mobile-sidebar"
-                initial={{ x: "-100%", opacity: 0.85, scale: 0.98 }}
-                animate={{ x: 0, opacity: 1, scale: 1 }}
-                exit={{ x: "-100%", opacity: 0.85, scale: 0.98 }}
-                transition={MOBILE_DRAWER_SPRING}
-                className="fixed inset-y-0 left-0 z-50 w-[85vw] max-w-80 h-dvh rounded-r-2xl overflow-hidden border-r border-[#0b1118] shadow-2xl shadow-black/60"
-              >
-                {sidebarContent}
-              </motion.aside>
-            </>
-          )}
-        </AnimatePresence>
+        /* Mobile slide-over drawer + backdrop (GPU-composited CSS transform, always mounted) */
+        <>
+          <div
+            onClick={onClose}
+            aria-hidden={isMenuHidden}
+            className={`fixed inset-0 z-40 bg-black/70 transition-opacity duration-300 ease-out will-change-[opacity] ${
+              isMenuHidden
+                ? "opacity-0 pointer-events-none"
+                : "opacity-100 pointer-events-auto"
+            }`}
+          />
+          <aside
+            aria-hidden={isMenuHidden}
+            className={`fixed inset-y-0 left-0 z-50 w-[85vw] max-w-80 h-dvh rounded-r-2xl overflow-hidden border-r border-[#0b1118] bg-[#17212b] transform-gpu will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isMenuHidden ? "-translate-x-full" : "translate-x-0 shadow-2xl shadow-black/60"
+            }`}
+          >
+            {sidebarContent}
+          </aside>
+        </>
       )}
 
       {/* Category Management Drawer */}
