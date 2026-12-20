@@ -51,14 +51,14 @@ const TaskInput = ({ user }) => {
   };
 
   return (
-    <div className="fixed bottom-0 mb-4 w-full px-4 pt-1">
-      <div className="flex items-end gap-3">
+    <div className="shrink-0 w-full px-4 py-3 bg-[#17212b] border-t border-[#0b1118]">
+      <div className="flex items-end gap-2.5">
         {/* Textarea */}
         <textarea
           ref={taskInput}
           rows={1}
-          placeholder="Type a message..."
-          className="flex-1 bg-black/70 text-white placeholder-gray-400 resize-none outline-none max-h-40 rounded-lg py-3 px-5"
+          placeholder="Write a message..."
+          className="flex-1 bg-[#242f3d] text-[#f5f5f5] placeholder-[#6c7883] resize-none outline-none max-h-40 rounded-2xl py-2.5 px-4 border border-transparent focus:border-[#5288c1]/60 transition-colors"
           value={task}
           onChange={(e) => handleTaskInput(e)}
           onKeyDown={(e) => handleKeyDown(e)}
@@ -67,7 +67,7 @@ const TaskInput = ({ user }) => {
         {/* Send Button */}
         <button
           onClick={handleSubmit}
-          className="w-12 h-12 flex items-center justify-center bg-[#2563eb] active:scale-95 text-white rounded-full transition mb-0.5 text-xl"
+          className="w-11 h-11 flex items-center justify-center bg-[#5288c1] hover:bg-[#6097d1] active:scale-95 text-white rounded-full transition text-lg shrink-0 cursor-pointer"
         >
           <IoSend />
         </button>

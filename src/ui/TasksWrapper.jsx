@@ -46,9 +46,9 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask })
   };
 
   if (tasks.length == 0) {
-    return (<div className="flex flex-col justify-center items-center px-4 py-6 h-[calc(100dvh-130px)] overflow-y-auto">
-    <img src="/not-found.png" alt="not found" />
-    <div className="text-lg mt-[-45px]">Start by adding your first Todo here!</div>
+    return (<div className="flex-1 min-h-0 w-full flex flex-col justify-center items-center px-4 py-6 overflow-y-auto">
+    <img src="/not-found.png" alt="not found" className="max-w-xs w-full object-contain" />
+    <div className="text-base mt-[-45px] text-center text-[#7f91a4]">Start by adding your first Todo here!</div>
   </div>)
   }
 
@@ -56,9 +56,9 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask })
     <>
       <div
         ref={wrapper}
-        className="flex flex-col items-end px-4 py-6 h-[calc(100dvh-130px)] overflow-y-auto"
+        className="flex-1 min-h-0 w-full flex flex-col items-end px-4 py-6 overflow-y-auto"
       >
-        <div className="flex flex-col items-end max-w-70 gap-3 mt-auto">
+        <div className="flex flex-col items-end max-w-80 md:max-w-120 gap-3 mt-auto">
           {tasks &&
             tasks.map((task) => (
               <TaskItem

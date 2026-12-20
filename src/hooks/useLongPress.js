@@ -8,12 +8,39 @@ export function useLongPress(onLongPress, delay = 500) {
     isLongPressRef.current = false;
     timerRef.current = setTimeout(() => {
       isLongPressRef.current = true;
-      if (typeof window !== "undefined" && navigator.vibrate) {
-        try {
-          navigator.vibrate(50);
-        } catch (e) {
-          // ignore vibration error if not allowed
+      if (typeof window !== "undefined") {
+        if (navigator.vibrate) {
+          try {
+            navigator.vibrate(50);
+          } catch (e) {
+            // ignore vibration error if not allowed
+          }
         }
+
+        // Prevent the mouseup/click from releasing a long press from
+        // immediately closing a newly opened drawer/backdrop underneath.
+        const suppressClick = (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          isLongPressRef.current = false;
+        };
+
+        window.addEventListener("click", suppressClick, {
+          capture: true,
+          once: true,
+        });
+
+        const cleanupSuppress = () => {
+          setTimeout(() => {
+            window.removeEventListener("click", suppressClick, {
+              capture: true,
+            });
+            isLongPressRef.current = false;
+          }, 0);
+        };
+
+        window.addEventListener("mouseup", cleanupSuppress, { once: true });
+        window.addEventListener("touchend", cleanupSuppress, { once: true });
       }
       onLongPress();
     }, delay);

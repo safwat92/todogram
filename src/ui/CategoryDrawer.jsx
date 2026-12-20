@@ -66,7 +66,7 @@ export default function CategoryDrawer({
 
   return (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent className=" border-slate-700 text-white max-w-sm mx-auto p-4 rounded-t-2xl">
+      <DrawerContent className="bg-[#17212b] border-[#232e3c] text-[#f5f5f5] max-w-sm mx-auto p-4 rounded-t-2xl">
         <DrawerHeader className="p-0 mb-4">
           <DrawerTitle className="text-base font-bold flex items-center justify-between text-white">
             <span className="flex items-center gap-2">

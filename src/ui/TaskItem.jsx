@@ -29,10 +29,10 @@ const TaskItem = ({ task, value, id, onDeleteTask, timestamp, onLongPress }) => 
   return (
     <div
       {...handlers}
-      className="select-none rounded-lg bg-[#2563eb] px-3 py-1.5 min-w-40 flex flex-col relative whitespace-pre-line cursor-pointer hover:bg-blue-600 transition-colors"
+      className="select-none rounded-2xl rounded-br-sm bg-[#2b5278] px-3.5 py-2 min-w-40 flex flex-col relative whitespace-pre-line cursor-pointer hover:bg-[#325e89] transition-colors shadow-sm shadow-black/20 text-[#f5f5f5]"
     >
       {value}
-      <span className="text-mist-200 text-[11px] text-right mt-0.5">{taskDate}</span>
+      <span className="text-[#8eb3d3] text-[11px] text-right mt-0.5">{taskDate}</span>
       {showDeleteIcon && (
         <MdDelete
           onClick={(e) => {
