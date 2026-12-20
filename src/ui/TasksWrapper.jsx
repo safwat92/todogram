@@ -47,7 +47,7 @@ const TasksWrapper = ({ user, tasks, onFetchTasks, onDeleteTask, onUpdateTask })
         });
       });
       onFetchTasks(tasksArr);
-    //   setIsLoading(false);
+      setIsLoading(false);
     });
 
     return () => {
