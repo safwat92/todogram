@@ -1,9 +1,10 @@
 import { useRef, useCallback } from "react";
 
-export function useLongPress(onLongPress, delay = 500) {
+export function useLongPress(onTrigger, delay = 500) {
   const timerRef = useRef(null);
   const isLongPressRef = useRef(false);
 
+  // 1. للعمل على الموبايل فقط (Touch events)
   const start = useCallback(() => {
     isLongPressRef.current = false;
     timerRef.current = setTimeout(() => {
@@ -17,8 +18,6 @@ export function useLongPress(onLongPress, delay = 500) {
           }
         }
 
-        // Prevent the mouseup/click from releasing a long press from
-        // immediately closing a newly opened drawer/backdrop underneath.
         const suppressClick = (event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -39,12 +38,11 @@ export function useLongPress(onLongPress, delay = 500) {
           }, 0);
         };
 
-        window.addEventListener("mouseup", cleanupSuppress, { once: true });
         window.addEventListener("touchend", cleanupSuppress, { once: true });
       }
-      onLongPress();
+      onTrigger();
     }, delay);
-  }, [onLongPress, delay]);
+  }, [onTrigger, delay]);
 
   const clear = useCallback(() => {
     if (timerRef.current) {
@@ -52,6 +50,26 @@ export function useLongPress(onLongPress, delay = 500) {
       timerRef.current = null;
     }
   }, []);
+
+  // 2. للعمل على الديسك توب (Right Click)
+  const handleContextMenu = useCallback(
+    (e) => {
+      e.preventDefault(); // عشان نقفل قائمة المتصفح الافتراضية
+      e.stopPropagation();
+      onTrigger(e); // بنبعت الـ event لو احتجت إحداثيات الماوس (e.clientX, e.clientY)
+    },
+    [onTrigger]
+  );
+
+  // (اختياري) لو كنت تقصد Double Click بدل Right Click استخدم دي
+  const handleDoubleClick = useCallback(
+    (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onTrigger(e);
+    },
+    [onTrigger]
+  );
 
   const handleClick = useCallback((e, onClickCallback) => {
     if (isLongPressRef.current) {
@@ -67,12 +85,14 @@ export function useLongPress(onLongPress, delay = 500) {
 
   return {
     handlers: {
-      onMouseDown: start,
-      onMouseUp: clear,
-      onMouseLeave: clear,
+      // Touch فقط عشان الـ Long Press ميشتغلش بالماوس وأنت بتعمل Select للنص
       onTouchStart: start,
       onTouchEnd: clear,
       onTouchMove: clear,
+      // للرايت كليك على الديسك توب
+      onContextMenu: handleContextMenu,
+      // لو عايزها دبل كليك شيل السطر اللي فوق وفعل السطر ده:
+      // onDoubleClick: handleDoubleClick,
     },
     handleClick,
     isLongPressRef,
